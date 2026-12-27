@@ -1,4 +1,4 @@
-"""Fixed-denominator GLM scoring. Supply ask(system, user) or configure a local endpoint."""
+"""GLM-5.3 scoring for fixed-denominator NCR and the 43-item NNCR audit."""
 
 import argparse
 import hashlib

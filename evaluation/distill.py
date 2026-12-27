@@ -1,14 +1,7 @@
 """
 Structured distillation of treatment plans (Methods 4.5).
 
-Surface-level token matching cannot separate two plans that differ in a single
-decisive word ("perform surgery" vs "do not perform surgery"). Before computing
-objective similarity, every plan is therefore distilled into the same set of
-decision fields, and similarity is computed field by field.
-
-The same prompt is applied to every system under evaluation - DRAgent, each
-standalone LLM, HuatuoGPT-3, and the physician reference - so that no system is
-advantaged by its preprocessing.
+Use the same prompt to extract decision fields from generated and reference plans.
 
 Usage:
     python distill.py --layout agent --run-root run/ --report-root reports/

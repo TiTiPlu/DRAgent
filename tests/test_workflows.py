@@ -9,10 +9,10 @@ from collections import Counter
 from unittest.mock import Mock, patch
 
 from agents.comparators import direct, single_rag
-from evaluation import revision as rev
+from evaluation import scoring
 
 
-class RevisionTests(unittest.TestCase):
+class WorkflowTests(unittest.TestCase):
     def test_pipeline(self):
         keys = ("LLM_API_KEY DISTILL_API_KEY DIFY_STYLE_TRANSFER_KEY DIFY_OPHTHALMOLOGIST_KEY "
                 "DIFY_LASER_SURGEON_KEY DIFY_ENDOCRINOLOGIST_KEY DIFY_PHARMACIST_KEY DIFY_NURSE_KEY")
@@ -33,7 +33,7 @@ class RevisionTests(unittest.TestCase):
 
     def test_manifest(self):
         def read(name):
-            with (rev.BASE.parent / name).open(encoding="utf-8-sig", newline="") as f:
+            with (scoring.BASE.parent / name).open(encoding="utf-8-sig", newline="") as f:
                 return list(csv.DictReader(f))
 
         split = read("evaluation_split_588.csv")
@@ -45,17 +45,17 @@ class RevisionTests(unittest.TestCase):
                          dict.fromkeys(["GPT-5", "Gemini 2.5 Flash", "DeepSeek-V3.1", "Qwen3.5-flash"], 147))
 
     def test_rubrics(self):
-        self.assertEqual([len(rev.ITEMS[s]) for s in ("ophthalmic", "endocrine")], [24, 14])
-        self.assertTrue(all(rev.prompt(i) for i in range(1, 17)))
-        self.assertEqual(len(rev.ALL), 43)
-        self.assertEqual((len(rev.DECISIONS), len(rev.OMISSIONS)), (29, 14))
-        self.assertEqual(rev.DECISIONS & rev.OMISSIONS, {"B8"})
-        self.assertEqual(set(rev.ALL) - rev.DECISIONS - rev.OMISSIONS, {"B3"})
+        self.assertEqual([len(scoring.ITEMS[s]) for s in ("ophthalmic", "endocrine")], [24, 14])
+        self.assertTrue(all(scoring.prompt(i) for i in range(1, 17)))
+        self.assertEqual(len(scoring.ALL), 43)
+        self.assertEqual((len(scoring.DECISIONS), len(scoring.OMISSIONS)), (29, 14))
+        self.assertEqual(scoring.DECISIONS & scoring.OMISSIONS, {"B8"})
+        self.assertEqual(set(scoring.ALL) - scoring.DECISIONS - scoring.OMISSIONS, {"B3"})
 
     def test_eye_freeze(self):
         for laser in ("PRP", "OTHER", "NONE"):
             ask = Mock(side_effect=["RESULT: C7", f"RESULT LASER:{laser};VEGF:YES;CATARACT:YES"])
-            lock = rev.freeze("ophthalmic", "DR-4", "record", ask)
+            lock = scoring.freeze("ophthalmic", "DR-4", "record", ask)
             self.assertIn("DR4", ask.call_args.args[1])
             self.assertIn("record", ask.call_args.args[1])
             w = lock["weights"]
@@ -65,43 +65,43 @@ class RevisionTests(unittest.TestCase):
             self.assertEqual("P1" in w, laser != "NONE")
             for verdict, pct in [("TRUE", 100), ("FALSE", 0)]:
                 out = "Scoring results\n" + "\n".join(f"{k}: {verdict}" for k in w)
-                result = rev.score_ncr(lock, "record", "draft", Mock(return_value=out))
+                result = scoring.score_ncr(lock, "record", "draft", Mock(return_value=out))
                 self.assertEqual(result["ncr_percent"], pct)
                 self.assertEqual(result["denominator"], lock["denominator"])
             for invalid in ["S1: TRUE", "S1: TRUE\nS1: FALSE", out + "\nC4: TRUE"]:
                 with self.assertRaises(ValueError):
-                    rev.score_ncr(lock, "record", "draft", Mock(return_value=invalid))
+                    scoring.score_ncr(lock, "record", "draft", Mock(return_value=invalid))
             with self.assertRaises(ValueError):
-                rev.score_ncr(lock, "another record", "draft", Mock(return_value=out))
+                scoring.score_ncr(lock, "another record", "draft", Mock(return_value=out))
 
     def test_endocrine(self):
         flags = {k: {"verdict": k == "X2", "quote": "record" if k == "X2" else ""}
-                 for k in rev.ids("X", 10)}
-        lock = rev.freeze("endocrine", "DR1", "record", Mock(return_value=json.dumps(flags)))
+                 for k in scoring.ids("X", 10)}
+        lock = scoring.freeze("endocrine", "DR1", "record", Mock(return_value=json.dumps(flags)))
         self.assertEqual(lock["denominator"], 7)
         rows = {k: {"verdict": k == "X2", "quote": "plan" if k == "X2" else ""} for k in lock["weights"]}
-        out = rev.score_ncr(lock, "record", "plan", Mock(return_value=json.dumps(rows)))
+        out = scoring.score_ncr(lock, "record", "plan", Mock(return_value=json.dumps(rows)))
         self.assertAlmostEqual(out["ncr_percent"], 300 / 7)
         rows["X2"]["quote"] = "invented"
         with self.assertRaises(ValueError):
-            rev.score_ncr(lock, "record", "plan", Mock(return_value=json.dumps(rows)))
+            scoring.score_ncr(lock, "record", "plan", Mock(return_value=json.dumps(rows)))
 
     def test_nncr(self):
         for key, decision, omission in [("B3", False, False), ("B8", True, True),
                                          ("D7", False, True), ("A2", True, False)]:
             replies = []
-            for group, order in rev.GROUPS.items():
+            for group, order in scoring.GROUPS.items():
                 bits = "".join("1" if k == key else "0" for k in order)
                 row = {"case_quote": "record", "plan_quote": "plan", "why": "example"}
                 if key in ("D7", "A2"):
                     row["subitems"] = ["points"]
                 replies.append(json.dumps({"groups": {group: bits},
                                            "positives": {key: row} if key in order else {}}))
-            result = rev.score_nncr("record", "plan", Mock(side_effect=replies))
+            result = scoring.score_nncr("record", "plan", Mock(side_effect=replies))
             self.assertEqual(result["hit_count"], 1)
             self.assertEqual((result["decision_error"], result["omission"]), (decision, omission))
         with self.assertRaises(ValueError):
-            rev.score_nncr("record", "plan", Mock(return_value='{"groups":{"A":"01000"},"positives":{}}'))
+            scoring.score_nncr("record", "plan", Mock(return_value='{"groups":{"A":"01000"},"positives":{}}'))
 
     def test_comparators(self):
         self.assertEqual(direct("record", "DR1", Mock(return_value="plan")), "plan")

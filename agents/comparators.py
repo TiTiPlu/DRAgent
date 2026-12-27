@@ -1,4 +1,4 @@
-"""Reference comparators (Supplementary Prompts 8–10). No implicit network access."""
+"""Direct LLM and Single+RAG (Supplementary Prompts 8–10)."""
 
 import re
 from pathlib import Path

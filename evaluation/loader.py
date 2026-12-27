@@ -15,8 +15,7 @@ grade-stratified tree:
   reports/{DR-N}/{case_id}/眼底病病例报告.md
   reference/{DR-N}/{case_id}/治疗方案_abstract.md
 
-Every evaluation script goes through iter_cases() so the layout difference
-never leaks into the scoring or metric code.
+Distillation and similarity scoring use iter_cases() for both layouts.
 """
 
 import os
