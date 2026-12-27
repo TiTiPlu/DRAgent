@@ -1,0 +1,124 @@
+"""Offline contract checks. No patient records, credentials or model calls."""
+
+import csv
+import json
+import os
+import sys
+import unittest
+from collections import Counter
+from unittest.mock import Mock, patch
+
+from agents.comparators import direct, single_rag
+from evaluation import revision as rev
+
+
+class RevisionTests(unittest.TestCase):
+    def test_pipeline(self):
+        keys = ("LLM_API_KEY DISTILL_API_KEY DIFY_STYLE_TRANSFER_KEY DIFY_OPHTHALMOLOGIST_KEY "
+                "DIFY_LASER_SURGEON_KEY DIFY_ENDOCRINOLOGIST_KEY DIFY_PHARMACIST_KEY DIFY_NURSE_KEY")
+        with patch.dict(os.environ, dict.fromkeys(keys.split(), "test")), \
+             patch.dict(sys.modules, {"requests": Mock(), "pandas": Mock()}):
+            from agents import pipeline
+
+        captions = {"117_right.jpg": "other eye", "17_right.jpg": "correct eye"}
+        self.assertEqual(pipeline.ReportGenerator._get_ffa_caption("17_right.jpg", captions), "correct eye")
+        specialist = Mock(return_value=("否，需要修改", None))
+        with patch.object(pipeline, "ask_ophthalmologist", side_effect=[("first", None), ("second", None),
+                                                                      ("third", None)]) as eye:
+            args = ("id", {"report": "record"}, "initial", "question", "review")
+            self.assertEqual(pipeline.expert_discussion(specialist, *args), ("third", True))
+            self.assertEqual(eye.call_count, 3)
+            self.assertEqual(pipeline.expert_discussion(Mock(return_value=("是", None)), *args),
+                             ("initial", True))
+
+    def test_manifest(self):
+        def read(name):
+            with (rev.BASE.parent / name).open(encoding="utf-8-sig", newline="") as f:
+                return list(csv.DictReader(f))
+
+        split = read("evaluation_split_588.csv")
+        manifest = read("Supplementary_Data_1_drafting_model_manifest.csv")
+        cases = {row["Case ID"]: row["DR grade"] for row in manifest}
+        self.assertEqual((len(split), len(manifest), len(cases)), (588, 588, 588))
+        self.assertEqual(cases, {r["case_id"]: r["dr_grade"].replace("-", "") for r in split})
+        self.assertEqual(Counter(r["Drafting model"] for r in manifest),
+                         dict.fromkeys(["GPT-5", "Gemini 2.5 Flash", "DeepSeek-V3.1", "Qwen3.5-flash"], 147))
+
+    def test_rubrics(self):
+        self.assertEqual([len(rev.ITEMS[s]) for s in ("ophthalmic", "endocrine")], [24, 14])
+        self.assertTrue(all(rev.prompt(i) for i in range(1, 17)))
+        self.assertEqual(len(rev.ALL), 43)
+        self.assertEqual((len(rev.DECISIONS), len(rev.OMISSIONS)), (29, 14))
+        self.assertEqual(rev.DECISIONS & rev.OMISSIONS, {"B8"})
+        self.assertEqual(set(rev.ALL) - rev.DECISIONS - rev.OMISSIONS, {"B3"})
+
+    def test_eye_freeze(self):
+        for laser in ("PRP", "OTHER", "NONE"):
+            ask = Mock(side_effect=["RESULT: C7", f"RESULT LASER:{laser};VEGF:YES;CATARACT:YES"])
+            lock = rev.freeze("ophthalmic", "DR-4", "record", ask)
+            self.assertIn("DR4", ask.call_args.args[1])
+            self.assertIn("record", ask.call_args.args[1])
+            w = lock["weights"]
+            self.assertTrue({"C1", "C7", "D2"} <= w.keys())
+            self.assertNotIn("D1", w)
+            self.assertEqual("P8" in w, laser == "PRP")
+            self.assertEqual("P1" in w, laser != "NONE")
+            for verdict, pct in [("TRUE", 100), ("FALSE", 0)]:
+                out = "Scoring results\n" + "\n".join(f"{k}: {verdict}" for k in w)
+                result = rev.score_ncr(lock, "record", "draft", Mock(return_value=out))
+                self.assertEqual(result["ncr_percent"], pct)
+                self.assertEqual(result["denominator"], lock["denominator"])
+            for invalid in ["S1: TRUE", "S1: TRUE\nS1: FALSE", out + "\nC4: TRUE"]:
+                with self.assertRaises(ValueError):
+                    rev.score_ncr(lock, "record", "draft", Mock(return_value=invalid))
+            with self.assertRaises(ValueError):
+                rev.score_ncr(lock, "another record", "draft", Mock(return_value=out))
+
+    def test_endocrine(self):
+        flags = {k: {"verdict": k == "X2", "quote": "record" if k == "X2" else ""}
+                 for k in rev.ids("X", 10)}
+        lock = rev.freeze("endocrine", "DR1", "record", Mock(return_value=json.dumps(flags)))
+        self.assertEqual(lock["denominator"], 7)
+        rows = {k: {"verdict": k == "X2", "quote": "plan" if k == "X2" else ""} for k in lock["weights"]}
+        out = rev.score_ncr(lock, "record", "plan", Mock(return_value=json.dumps(rows)))
+        self.assertAlmostEqual(out["ncr_percent"], 300 / 7)
+        rows["X2"]["quote"] = "invented"
+        with self.assertRaises(ValueError):
+            rev.score_ncr(lock, "record", "plan", Mock(return_value=json.dumps(rows)))
+
+    def test_nncr(self):
+        for key, decision, omission in [("B3", False, False), ("B8", True, True),
+                                         ("D7", False, True), ("A2", True, False)]:
+            replies = []
+            for group, order in rev.GROUPS.items():
+                bits = "".join("1" if k == key else "0" for k in order)
+                row = {"case_quote": "record", "plan_quote": "plan", "why": "example"}
+                if key in ("D7", "A2"):
+                    row["subitems"] = ["points"]
+                replies.append(json.dumps({"groups": {group: bits},
+                                           "positives": {key: row} if key in order else {}}))
+            result = rev.score_nncr("record", "plan", Mock(side_effect=replies))
+            self.assertEqual(result["hit_count"], 1)
+            self.assertEqual((result["decision_error"], result["omission"]), (decision, omission))
+        with self.assertRaises(ValueError):
+            rev.score_nncr("record", "plan", Mock(return_value='{"groups":{"A":"01000"},"positives":{}}'))
+
+    def test_comparators(self):
+        self.assertEqual(direct("record", "DR1", Mock(return_value="plan")), "plan")
+        for feedback, rounds, converged in [(["No: edit", "Yes: done"], 2, True), (["No: edit"] * 9, 9, False)]:
+            stages = ["initial plan"]
+            for f in feedback:
+                stages.append(f)
+                if f.startswith("No"):
+                    stages.append("new plan")
+            complete = Mock(side_effect=[t for s in stages for t in ("query", "guideline", s)])
+            result = single_rag("record", "DR1", complete, lambda query: "source")
+            self.assertEqual(result["plan"], "new plan")
+            self.assertEqual(len(result["reviews"]), rounds)
+            self.assertEqual(result["converged"], converged)
+            self.assertIn("No: edit", complete.call_args_list[8].args[1])
+            self.assertFalse(any("{{" in c.args[1] for c in complete.call_args_list))
+
+
+if __name__ == "__main__":
+    unittest.main()

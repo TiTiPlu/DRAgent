@@ -1,0 +1,3 @@
+initial: Stage: initial. Generate a treatment plan based on the case and the guidelines.
+feedback: Stage: feedback. Self-review the previous plan. If no change is needed, reply "Yes" and briefly give the reason; otherwise reply "No", then list the problems, their basis and the suggested changes.
+refine: Stage: refine. Revise the previous plan according to the review feedback. Review feedback: {{feedback from this round}}

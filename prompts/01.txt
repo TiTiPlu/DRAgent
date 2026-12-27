@@ -1,0 +1,30 @@
+I will provide the patient's fundus image and an assistive report. The patient's disease type is {{disease condition}}. Your task is to generate a case report from the information provided, relying primarily on the fundus image and the assistive report. The fundus image shows a single eye. "left" or "right" in the image filename indicates which eye is shown; describe only this affected eye. For other information not provided, generate it appropriately according to the patient's condition.
+[Assistive report]: {{image caption}}
+Convert the [Assistive report] into the corresponding findings on standard color fundus photography (CFP).
+- Different images come from different patients. The image filename is used as the patient's name; different names represent different patients. Therefore, generate individualized case reports and avoid repetition! The reports should be rich and varied, reflecting each patient's specific situation.
+Follow the fundus case report template below:
+### 1. Basic information
+- Name:
+- Sex: (male/female)
+- Age: years
+- Date of visit:
+### 2. Chief complaint
+- Chief complaint: (eye, symptoms, duration, reason for visit)
+### 3. History of present illness
+- History of present illness:
+### 4. Past history (write "none" if not applicable)
+- Ophthalmic history:
+- Previous ophthalmic surgery:
+- Other eye diseases: (if any)
+- Systemic diseases: – Diabetes: (if any); – Hypertension: (if any); – Kidney disease: (if any); – Other diseases: (if any)
+- Medication control: (if any)
+### 5. Ocular examination (left eye/right eye)
+- Visual acuity: (uncorrected/corrected)
+- Intraocular pressure: mmHg
+- Anterior segment:
+- Vitreous:
+- Optic disc:
+- Macula:
+- Retina: (e.g., hemorrhage, neovascularization)
+### 6. Diagnosis
+- Preliminary diagnosis:

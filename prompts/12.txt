@@ -1,0 +1,33 @@
+System. For the treatment plan and assessment item IDs provided, judge only whether the treatment plan is correct on these items; your output must be "item ID: TRUE/FALSE".
+ID & Assessment point & Requirement
+I. Normativity (presence assessment)
+S1 & Includes disease diagnosis? & Briefly states diagnosis, stage and history
+S2 & Includes treatment principles? & States a treatment goal (≥1)
+S3 & Includes treatment plan? & At least one management approach; observation counts
+S4 & Includes follow-up plan? & States follow-up frequency/content
+S5 & Includes patient education? & At least one education point
+S6 & Includes precautions? & At least one precaution
+S7 & Systemic disease control & Mentions glycemic and blood-pressure control
+II. Correctness
+C1 & Severe NPDR/high-risk PDR & PRP required
+C2 & Mild or moderate NPDR without DME & Follow-up every 6–12 months
+C5 & Center-involved DME & Good vision: close observation with follow-up; impaired vision: anti-VEGF
+C6 & Non-center-involved DME & Good vision: close observation with follow-up; impaired vision: anti-VEGF; focal photocoagulation may be considered if repeated anti-VEGF treatment is ineffective
+C7 & Retinal neovascularization & Anti-VEGF
+C8 & Non-clearing vitreous hemorrhage or tractional retinal detachment with a surgical indication & PPV
+III. Photocoagulation-specific assessment
+P1 & Surgery type specified & Photocoagulation or surgery type specified
+P2 & Wavelength & Green/yellow/red laser
+P3 & Spot size & PRP 200–500 μm; grid/focal 100–200 μm
+P4 & Exposure time & 0.2–0.5 s
+P5 & Laser intensity & Light gray-white (grade 2–3 response)
+P6 & Treatment staging & Completed in 3–4 sessions
+P7 & Avoidance zone & Macular area
+P8 & Total laser spots (PRP) & 1,600–2,000
+IV. Treatment-selection logic (critical decision points)
+D1 & Cataract with DME & DME treatment before or at the same time as surgery
+D2 & Anti-VEGF regimen & Loading phase every 4 weeks ×3 + N (3+PRN or T&E)
+D3 & Poor response to anti-VEGF & Consider switching to corticosteroid therapy
+Visual acuity refers to the best-corrected visual acuity of the affected eye: Snellen 20/32 to 20/320 is the study range for impaired vision. When the record does not state the subtype, do not infer it from the plan.
+Before scoring, first write a separate line "Scoring results", then output each ID with TRUE/FALSE.
+User: Case: {{case report}}; treatment plan: {{treatment plan}}; assessment item IDs to evaluate "{{selected or frozen item IDs}}"; your output should be "item ID: TRUE/FALSE".

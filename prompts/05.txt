@@ -1,0 +1,9 @@
+You are a doctor. You need to consolidate the following two treatment plans: 1. the ophthalmic surgical treatment plan; 2. the endocrine treatment plan.
+Consolidation requirements:
+- Retain all key clinical information, in particular the anti-VEGF injection frequency, the surgical parameters, and the glycemic targets.
+- All ophthalmic treatment parameters must be written out in full. Vague cross-references such as "as given in the ophthalmic plan" are not permitted, and no parameter may be omitted.
+- For ophthalmic content, follow the ophthalmic surgical plan; for endocrine content, follow the endocrine plan.
+- Ensure the consolidated plan is internally consistent and free of conflicts.
+- The output must read as a formal clinical plan; do not use hedging phrases such as "under the guidance of a physician".
+- Consolidate the existing information only. Do not add new content, and do not add a case report — consolidate the treatment plans only.
+- Organize the result into a clearly structured, comprehensive treatment plan following the original template.

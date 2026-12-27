@@ -1,9 +1,8 @@
 """
-Guideline-compliance scoring (Methods 4.3.1).
+Legacy Claude scoring only. For the revised study use evaluation/revision.py.
 
-Each plan is scored by a third-party LLM against the criteria in Supplementary
-Tables 1 (ophthalmic) and 2 (endocrine). The scorer is hosted as a Dify workflow
-that wraps the scoring prompt (Supplementary Note 3) and returns one TRUE/FALSE
+Each plan is scored by a third-party LLM against the earlier criteria.
+The scorer is hosted as a Dify workflow that returns one TRUE/FALSE
 verdict per criterion.
 
 A dynamic triggering mechanism means only the criteria relevant to a case are
@@ -30,7 +29,7 @@ import requests
 from loader import iter_cases, read
 
 # Scoring criteria. Item weights are the clinical importance weights agreed by
-# two experienced clinicians; the full item text is in Supplementary Tables 1-2.
+# two experienced clinicians for the earlier evaluation.
 SCHEMES = {
     # Ophthalmic: normativity (S), correctness (C), procedure (P), decision (D)
     "ophthalmic": {

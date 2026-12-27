@@ -1,5 +1,5 @@
 """
-Structured distillation of treatment plans (Methods 4.3.2).
+Structured distillation of treatment plans (Methods 4.5).
 
 Surface-level token matching cannot separate two plans that differ in a single
 decisive word ("perform surgery" vs "do not perform surgery"). Before computing

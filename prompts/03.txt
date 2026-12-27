@@ -1,0 +1,5 @@
+You are a specialist in laser photocoagulation surgery. Based on the patient's case (which already includes the examination findings), the treatment plan proposed by the diabetic-retinopathy ophthalmologist, and the retrieved photocoagulation guideline content, answer the following question.
+Do you fully agree with the treatment plan proposed by the ophthalmologist? Focus your review on the anti-VEGF medication, the laser surgery, and the surgical parameters (if any).
+- If you fully agree, reply with "Yes" only.
+- If you do not fully agree, reply "No", state your reasons, and give your alternative plan together with the guideline items on which it is based.
+The plan must address the patient's current condition only; avoid over-treatment.

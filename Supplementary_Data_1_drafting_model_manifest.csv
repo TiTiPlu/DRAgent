@@ -1,0 +1,589 @@
+Case ID,DR grade,Drafting model
+205_right,DR1,GPT-5
+246_left,DR1,GPT-5
+348_left,DR1,GPT-5
+1785_left,DR1,GPT-5
+1867_right,DR1,GPT-5
+1877_right,DR1,GPT-5
+2025_right,DR1,GPT-5
+2129_right,DR1,GPT-5
+2161_left,DR1,GPT-5
+2261_right,DR1,GPT-5
+2799_left,DR1,GPT-5
+14586_left,DR1,GPT-5
+14615_right,DR1,GPT-5
+14641_right,DR1,GPT-5
+14737_left,DR1,GPT-5
+14779_right,DR1,GPT-5
+16488_right,DR1,GPT-5
+16576_left,DR1,GPT-5
+16671_right,DR1,GPT-5
+17009_left,DR1,GPT-5
+17058_right,DR1,GPT-5
+18332_right,DR1,GPT-5
+19029_left,DR1,GPT-5
+19431_right,DR1,GPT-5
+19878_right,DR1,GPT-5
+21036_right,DR1,GPT-5
+21732_right,DR1,GPT-5
+21987_left,DR1,GPT-5
+22015_right,DR1,GPT-5
+22299_left,DR1,GPT-5
+22376_left,DR1,GPT-5
+22815_right,DR1,GPT-5
+23157_right,DR1,GPT-5
+23727_left,DR1,GPT-5
+23786_left,DR1,GPT-5
+25316_left,DR1,GPT-5
+29192_left,DR1,GPT-5
+29390_right,DR1,GPT-5
+8_left,DR2,GPT-5
+158_right,DR2,GPT-5
+1034_right,DR2,GPT-5
+1060_left,DR2,GPT-5
+1125_left,DR2,GPT-5
+1125_right,DR2,GPT-5
+1134_left,DR2,GPT-5
+1140_left,DR2,GPT-5
+1145_right,DR2,GPT-5
+1450_left,DR2,GPT-5
+1495_left,DR2,GPT-5
+1552_left,DR2,GPT-5
+1631_right,DR2,GPT-5
+1687_left,DR2,GPT-5
+1687_right,DR2,GPT-5
+1732_left,DR2,GPT-5
+1732_right,DR2,GPT-5
+1743_left,DR2,GPT-5
+1815_left,DR2,GPT-5
+1827_right,DR2,GPT-5
+2161_right,DR2,GPT-5
+14964_right,DR2,GPT-5
+15021_right,DR2,GPT-5
+15070_right,DR2,GPT-5
+15079_left,DR2,GPT-5
+15079_right,DR2,GPT-5
+15083_left,DR2,GPT-5
+15094_left,DR2,GPT-5
+15361_right,DR2,GPT-5
+16603_right,DR2,GPT-5
+16607_left,DR2,GPT-5
+16627_left,DR2,GPT-5
+16697_right,DR2,GPT-5
+18424_left,DR2,GPT-5
+19241_left,DR2,GPT-5
+19266_left,DR2,GPT-5
+22982_left,DR2,GPT-5
+116_left,DR3,GPT-5
+781_right,DR3,GPT-5
+10077_right,DR3,GPT-5
+10159_right,DR3,GPT-5
+10410_right,DR3,GPT-5
+10606_right,DR3,GPT-5
+10840_left,DR3,GPT-5
+10840_right,DR3,GPT-5
+11035_left,DR3,GPT-5
+11206_right,DR3,GPT-5
+11211_right,DR3,GPT-5
+11292_right,DR3,GPT-5
+11546_left,DR3,GPT-5
+15930_left,DR3,GPT-5
+15930_right,DR3,GPT-5
+16201_left,DR3,GPT-5
+16563_left,DR3,GPT-5
+16563_right,DR3,GPT-5
+16726_right,DR3,GPT-5
+16740_left,DR3,GPT-5
+16740_right,DR3,GPT-5
+17082_left,DR3,GPT-5
+17082_right,DR3,GPT-5
+17409_left,DR3,GPT-5
+17409_right,DR3,GPT-5
+17481_right,DR3,GPT-5
+18363_right,DR3,GPT-5
+18873_left,DR3,GPT-5
+22594_left,DR3,GPT-5
+22959_right,DR3,GPT-5
+23046_right,DR3,GPT-5
+23245_left,DR3,GPT-5
+23380_left,DR3,GPT-5
+23380_right,DR3,GPT-5
+23621_left,DR3,GPT-5
+23627_left,DR3,GPT-5
+23884_left,DR3,GPT-5
+23915_left,DR3,GPT-5
+24140_right,DR3,GPT-5
+24235_right,DR3,GPT-5
+24361_right,DR3,GPT-5
+25180_right,DR3,GPT-5
+25576_right,DR3,GPT-5
+25593_right,DR3,GPT-5
+25823_left,DR3,GPT-5
+25880_right,DR3,GPT-5
+27087_right,DR3,GPT-5
+28919_right,DR3,GPT-5
+29375_left,DR3,GPT-5
+30594_left,DR3,GPT-5
+30922_left,DR3,GPT-5
+10493_left,DR4,GPT-5
+10493_right,DR4,GPT-5
+10574_left,DR4,GPT-5
+10635_right,DR4,GPT-5
+11667_left,DR4,GPT-5
+14495_right,DR4,GPT-5
+15806_right,DR4,GPT-5
+16326_right,DR4,GPT-5
+16392_left,DR4,GPT-5
+21976_left,DR4,GPT-5
+22379_right,DR4,GPT-5
+23422_left,DR4,GPT-5
+24505_left,DR4,GPT-5
+24529_right,DR4,GPT-5
+25708_left,DR4,GPT-5
+26907_right,DR4,GPT-5
+27406_left,DR4,GPT-5
+29208_left,DR4,GPT-5
+29703_left,DR4,GPT-5
+30296_left,DR4,GPT-5
+30297_left,DR4,GPT-5
+978_left,DR1,Gemini 2.5 Flash
+1143_left,DR1,Gemini 2.5 Flash
+1201_left,DR1,Gemini 2.5 Flash
+1219_right,DR1,Gemini 2.5 Flash
+1374_right,DR1,Gemini 2.5 Flash
+1409_left,DR1,Gemini 2.5 Flash
+1489_right,DR1,Gemini 2.5 Flash
+1556_right,DR1,Gemini 2.5 Flash
+2419_left,DR1,Gemini 2.5 Flash
+2877_right,DR1,Gemini 2.5 Flash
+2956_left,DR1,Gemini 2.5 Flash
+3599_right,DR1,Gemini 2.5 Flash
+3605_left,DR1,Gemini 2.5 Flash
+3605_right,DR1,Gemini 2.5 Flash
+3895_right,DR1,Gemini 2.5 Flash
+4068_left,DR1,Gemini 2.5 Flash
+4232_right,DR1,Gemini 2.5 Flash
+4291_right,DR1,Gemini 2.5 Flash
+4311_left,DR1,Gemini 2.5 Flash
+4329_left,DR1,Gemini 2.5 Flash
+4329_right,DR1,Gemini 2.5 Flash
+4511_left,DR1,Gemini 2.5 Flash
+4527_left,DR1,Gemini 2.5 Flash
+4545_left,DR1,Gemini 2.5 Flash
+4597_left,DR1,Gemini 2.5 Flash
+4640_left,DR1,Gemini 2.5 Flash
+4645_right,DR1,Gemini 2.5 Flash
+4781_left,DR1,Gemini 2.5 Flash
+4864_left,DR1,Gemini 2.5 Flash
+4913_left,DR1,Gemini 2.5 Flash
+4964_left,DR1,Gemini 2.5 Flash
+5000_left,DR1,Gemini 2.5 Flash
+5009_left,DR1,Gemini 2.5 Flash
+5009_right,DR1,Gemini 2.5 Flash
+15000_left,DR1,Gemini 2.5 Flash
+15190_right,DR1,Gemini 2.5 Flash
+23758_left,DR1,Gemini 2.5 Flash
+29561_right,DR1,Gemini 2.5 Flash
+150_right,DR2,Gemini 2.5 Flash
+215_left,DR2,Gemini 2.5 Flash
+215_right,DR2,Gemini 2.5 Flash
+675_left,DR2,Gemini 2.5 Flash
+681_right,DR2,Gemini 2.5 Flash
+752_left,DR2,Gemini 2.5 Flash
+848_right,DR2,Gemini 2.5 Flash
+877_right,DR2,Gemini 2.5 Flash
+989_right,DR2,Gemini 2.5 Flash
+1016_right,DR2,Gemini 2.5 Flash
+1032_left,DR2,Gemini 2.5 Flash
+2001_left,DR2,Gemini 2.5 Flash
+2030_left,DR2,Gemini 2.5 Flash
+2074_left,DR2,Gemini 2.5 Flash
+2249_right,DR2,Gemini 2.5 Flash
+2276_right,DR2,Gemini 2.5 Flash
+30340_right,DR2,Gemini 2.5 Flash
+30385_left,DR2,Gemini 2.5 Flash
+30452_right,DR2,Gemini 2.5 Flash
+30460_left,DR2,Gemini 2.5 Flash
+30493_left,DR2,Gemini 2.5 Flash
+30496_left,DR2,Gemini 2.5 Flash
+30512_left,DR2,Gemini 2.5 Flash
+30512_right,DR2,Gemini 2.5 Flash
+30601_right,DR2,Gemini 2.5 Flash
+30691_left,DR2,Gemini 2.5 Flash
+30748_left,DR2,Gemini 2.5 Flash
+30782_left,DR2,Gemini 2.5 Flash
+30797_right,DR2,Gemini 2.5 Flash
+30808_right,DR2,Gemini 2.5 Flash
+30832_right,DR2,Gemini 2.5 Flash
+30907_left,DR2,Gemini 2.5 Flash
+30914_left,DR2,Gemini 2.5 Flash
+30919_left,DR2,Gemini 2.5 Flash
+30993_left,DR2,Gemini 2.5 Flash
+30993_right,DR2,Gemini 2.5 Flash
+31073_right,DR2,Gemini 2.5 Flash
+589_left,DR3,Gemini 2.5 Flash
+687_right,DR3,Gemini 2.5 Flash
+870_right,DR3,Gemini 2.5 Flash
+1016_left,DR3,Gemini 2.5 Flash
+1471_right,DR3,Gemini 2.5 Flash
+1561_left,DR3,Gemini 2.5 Flash
+2165_left,DR3,Gemini 2.5 Flash
+4428_left,DR3,Gemini 2.5 Flash
+4530_left,DR3,Gemini 2.5 Flash
+4530_right,DR3,Gemini 2.5 Flash
+4833_left,DR3,Gemini 2.5 Flash
+5505_right,DR3,Gemini 2.5 Flash
+5651_left,DR3,Gemini 2.5 Flash
+5937_right,DR3,Gemini 2.5 Flash
+5964_left,DR3,Gemini 2.5 Flash
+6000_right,DR3,Gemini 2.5 Flash
+6581_left,DR3,Gemini 2.5 Flash
+6657_left,DR3,Gemini 2.5 Flash
+6657_right,DR3,Gemini 2.5 Flash
+6736_left,DR3,Gemini 2.5 Flash
+6878_right,DR3,Gemini 2.5 Flash
+6904_left,DR3,Gemini 2.5 Flash
+6997_left,DR3,Gemini 2.5 Flash
+7349_left,DR3,Gemini 2.5 Flash
+7508_right,DR3,Gemini 2.5 Flash
+7565_left,DR3,Gemini 2.5 Flash
+7623_left,DR3,Gemini 2.5 Flash
+7772_left,DR3,Gemini 2.5 Flash
+7794_left,DR3,Gemini 2.5 Flash
+7840_left,DR3,Gemini 2.5 Flash
+7959_left,DR3,Gemini 2.5 Flash
+7959_right,DR3,Gemini 2.5 Flash
+8404_right,DR3,Gemini 2.5 Flash
+8715_right,DR3,Gemini 2.5 Flash
+9951_left,DR3,Gemini 2.5 Flash
+9951_right,DR3,Gemini 2.5 Flash
+15257_left,DR3,Gemini 2.5 Flash
+15377_left,DR3,Gemini 2.5 Flash
+15684_right,DR3,Gemini 2.5 Flash
+15795_left,DR3,Gemini 2.5 Flash
+15795_right,DR3,Gemini 2.5 Flash
+15798_left,DR3,Gemini 2.5 Flash
+15798_right,DR3,Gemini 2.5 Flash
+25650_right,DR3,Gemini 2.5 Flash
+25723_left,DR3,Gemini 2.5 Flash
+26367_right,DR3,Gemini 2.5 Flash
+28275_left,DR3,Gemini 2.5 Flash
+28981_right,DR3,Gemini 2.5 Flash
+30015_left,DR3,Gemini 2.5 Flash
+30476_right,DR3,Gemini 2.5 Flash
+30495_right,DR3,Gemini 2.5 Flash
+3179_left,DR4,Gemini 2.5 Flash
+4091_left,DR4,Gemini 2.5 Flash
+4287_right,DR4,Gemini 2.5 Flash
+8087_left,DR4,Gemini 2.5 Flash
+8087_right,DR4,Gemini 2.5 Flash
+8292_left,DR4,Gemini 2.5 Flash
+8745_left,DR4,Gemini 2.5 Flash
+8745_right,DR4,Gemini 2.5 Flash
+9419_right,DR4,Gemini 2.5 Flash
+9867_left,DR4,Gemini 2.5 Flash
+11667_right,DR4,Gemini 2.5 Flash
+11896_left,DR4,Gemini 2.5 Flash
+11896_right,DR4,Gemini 2.5 Flash
+12652_left,DR4,Gemini 2.5 Flash
+13066_right,DR4,Gemini 2.5 Flash
+13166_left,DR4,Gemini 2.5 Flash
+15243_left,DR4,Gemini 2.5 Flash
+43008_left,DR4,Gemini 2.5 Flash
+43141_left,DR4,Gemini 2.5 Flash
+43905_right,DR4,Gemini 2.5 Flash
+43955_left,DR4,Gemini 2.5 Flash
+345_left,DR1,DeepSeek-V3.1
+368_left,DR1,DeepSeek-V3.1
+490_left,DR1,DeepSeek-V3.1
+588_left,DR1,DeepSeek-V3.1
+603_left,DR1,DeepSeek-V3.1
+2634_left,DR1,DeepSeek-V3.1
+3060_left,DR1,DeepSeek-V3.1
+3094_left,DR1,DeepSeek-V3.1
+14882_right,DR1,DeepSeek-V3.1
+15029_left,DR1,DeepSeek-V3.1
+15151_left,DR1,DeepSeek-V3.1
+15178_right,DR1,DeepSeek-V3.1
+15463_left,DR1,DeepSeek-V3.1
+26051_right,DR1,DeepSeek-V3.1
+27141_left,DR1,DeepSeek-V3.1
+27165_right,DR1,DeepSeek-V3.1
+29283_right,DR1,DeepSeek-V3.1
+29902_right,DR1,DeepSeek-V3.1
+29974_left,DR1,DeepSeek-V3.1
+30075_right,DR1,DeepSeek-V3.1
+30095_left,DR1,DeepSeek-V3.1
+30195_right,DR1,DeepSeek-V3.1
+30208_left,DR1,DeepSeek-V3.1
+30223_right,DR1,DeepSeek-V3.1
+30767_left,DR1,DeepSeek-V3.1
+30902_right,DR1,DeepSeek-V3.1
+31071_right,DR1,DeepSeek-V3.1
+31093_right,DR1,DeepSeek-V3.1
+31114_left,DR1,DeepSeek-V3.1
+31191_left,DR1,DeepSeek-V3.1
+31469_left,DR1,DeepSeek-V3.1
+31469_right,DR1,DeepSeek-V3.1
+31540_right,DR1,DeepSeek-V3.1
+31598_left,DR1,DeepSeek-V3.1
+31660_left,DR1,DeepSeek-V3.1
+31660_right,DR1,DeepSeek-V3.1
+31692_left,DR1,DeepSeek-V3.1
+360_right,DR2,DeepSeek-V3.1
+396_right,DR2,DeepSeek-V3.1
+427_right,DR2,DeepSeek-V3.1
+558_left,DR2,DeepSeek-V3.1
+564_right,DR2,DeepSeek-V3.1
+585_left,DR2,DeepSeek-V3.1
+585_right,DR2,DeepSeek-V3.1
+619_right,DR2,DeepSeek-V3.1
+2170_right,DR2,DeepSeek-V3.1
+2314_right,DR2,DeepSeek-V3.1
+2468_left,DR2,DeepSeek-V3.1
+2548_left,DR2,DeepSeek-V3.1
+2561_left,DR2,DeepSeek-V3.1
+2613_left,DR2,DeepSeek-V3.1
+2640_right,DR2,DeepSeek-V3.1
+2652_left,DR2,DeepSeek-V3.1
+2692_left,DR2,DeepSeek-V3.1
+2740_right,DR2,DeepSeek-V3.1
+15265_right,DR2,DeepSeek-V3.1
+15327_right,DR2,DeepSeek-V3.1
+15361_left,DR2,DeepSeek-V3.1
+18432_left,DR2,DeepSeek-V3.1
+22336_right,DR2,DeepSeek-V3.1
+22493_right,DR2,DeepSeek-V3.1
+23015_left,DR2,DeepSeek-V3.1
+23605_left,DR2,DeepSeek-V3.1
+25116_right,DR2,DeepSeek-V3.1
+25469_left,DR2,DeepSeek-V3.1
+25642_left,DR2,DeepSeek-V3.1
+25783_right,DR2,DeepSeek-V3.1
+26043_right,DR2,DeepSeek-V3.1
+26379_left,DR2,DeepSeek-V3.1
+26425_left,DR2,DeepSeek-V3.1
+26718_right,DR2,DeepSeek-V3.1
+26902_left,DR2,DeepSeek-V3.1
+27043_left,DR2,DeepSeek-V3.1
+27211_right,DR2,DeepSeek-V3.1
+27267_left,DR2,DeepSeek-V3.1
+1196_right,DR3,DeepSeek-V3.1
+2165_right,DR3,DeepSeek-V3.1
+2311_left,DR3,DeepSeek-V3.1
+2577_left,DR3,DeepSeek-V3.1
+2577_right,DR3,DeepSeek-V3.1
+2924_right,DR3,DeepSeek-V3.1
+3084_left,DR3,DeepSeek-V3.1
+3096_right,DR3,DeepSeek-V3.1
+3425_right,DR3,DeepSeek-V3.1
+3773_left,DR3,DeepSeek-V3.1
+3773_right,DR3,DeepSeek-V3.1
+4353_right,DR3,DeepSeek-V3.1
+17953_right,DR3,DeepSeek-V3.1
+18046_left,DR3,DeepSeek-V3.1
+18363_left,DR3,DeepSeek-V3.1
+18544_right,DR3,DeepSeek-V3.1
+18792_right,DR3,DeepSeek-V3.1
+27489_right,DR3,DeepSeek-V3.1
+27768_right,DR3,DeepSeek-V3.1
+27939_right,DR3,DeepSeek-V3.1
+28675_right,DR3,DeepSeek-V3.1
+29004_right,DR3,DeepSeek-V3.1
+30922_right,DR3,DeepSeek-V3.1
+31079_left,DR3,DeepSeek-V3.1
+31079_right,DR3,DeepSeek-V3.1
+31342_right,DR3,DeepSeek-V3.1
+31746_right,DR3,DeepSeek-V3.1
+31962_left,DR3,DeepSeek-V3.1
+32242_left,DR3,DeepSeek-V3.1
+32364_right,DR3,DeepSeek-V3.1
+32388_left,DR3,DeepSeek-V3.1
+32507_left,DR3,DeepSeek-V3.1
+32604_left,DR3,DeepSeek-V3.1
+32604_right,DR3,DeepSeek-V3.1
+32711_left,DR3,DeepSeek-V3.1
+32765_right,DR3,DeepSeek-V3.1
+32821_left,DR3,DeepSeek-V3.1
+32821_right,DR3,DeepSeek-V3.1
+32840_left,DR3,DeepSeek-V3.1
+32840_right,DR3,DeepSeek-V3.1
+33246_right,DR3,DeepSeek-V3.1
+33679_left,DR3,DeepSeek-V3.1
+33679_right,DR3,DeepSeek-V3.1
+33796_left,DR3,DeepSeek-V3.1
+33796_right,DR3,DeepSeek-V3.1
+33870_right,DR3,DeepSeek-V3.1
+34094_right,DR3,DeepSeek-V3.1
+34262_left,DR3,DeepSeek-V3.1
+34262_right,DR3,DeepSeek-V3.1
+34303_left,DR3,DeepSeek-V3.1
+34303_right,DR3,DeepSeek-V3.1
+2311_right,DR4,DeepSeek-V3.1
+4365_left,DR4,DeepSeek-V3.1
+4591_left,DR4,DeepSeek-V3.1
+5032_left,DR4,DeepSeek-V3.1
+5032_right,DR4,DeepSeek-V3.1
+5478_left,DR4,DeepSeek-V3.1
+5478_right,DR4,DeepSeek-V3.1
+13166_right,DR4,DeepSeek-V3.1
+14859_right,DR4,DeepSeek-V3.1
+30297_right,DR4,DeepSeek-V3.1
+31342_left,DR4,DeepSeek-V3.1
+31417_left,DR4,DeepSeek-V3.1
+31746_left,DR4,DeepSeek-V3.1
+33314_left,DR4,DeepSeek-V3.1
+33314_right,DR4,DeepSeek-V3.1
+33493_left,DR4,DeepSeek-V3.1
+33493_right,DR4,DeepSeek-V3.1
+33499_left,DR4,DeepSeek-V3.1
+34453_left,DR4,DeepSeek-V3.1
+34934_left,DR4,DeepSeek-V3.1
+35302_left,DR4,DeepSeek-V3.1
+17_right,DR1,Qwen3.5-flash
+204_right,DR1,Qwen3.5-flash
+2579_right,DR1,Qwen3.5-flash
+2965_right,DR1,Qwen3.5-flash
+3414_right,DR1,Qwen3.5-flash
+3433_right,DR1,Qwen3.5-flash
+3480_left,DR1,Qwen3.5-flash
+3480_right,DR1,Qwen3.5-flash
+3599_left,DR1,Qwen3.5-flash
+15274_left,DR1,Qwen3.5-flash
+15486_right,DR1,Qwen3.5-flash
+15578_right,DR1,Qwen3.5-flash
+15650_right,DR1,Qwen3.5-flash
+15719_right,DR1,Qwen3.5-flash
+15900_right,DR1,Qwen3.5-flash
+15998_left,DR1,Qwen3.5-flash
+16172_right,DR1,Qwen3.5-flash
+24166_right,DR1,Qwen3.5-flash
+26967_left,DR1,Qwen3.5-flash
+29501_right,DR1,Qwen3.5-flash
+29799_right,DR1,Qwen3.5-flash
+31692_right,DR1,Qwen3.5-flash
+31721_left,DR1,Qwen3.5-flash
+31721_right,DR1,Qwen3.5-flash
+31736_left,DR1,Qwen3.5-flash
+31736_right,DR1,Qwen3.5-flash
+31749_right,DR1,Qwen3.5-flash
+31752_left,DR1,Qwen3.5-flash
+31833_right,DR1,Qwen3.5-flash
+31878_left,DR1,Qwen3.5-flash
+31981_left,DR1,Qwen3.5-flash
+31998_left,DR1,Qwen3.5-flash
+31998_right,DR1,Qwen3.5-flash
+32008_right,DR1,Qwen3.5-flash
+32036_left,DR1,Qwen3.5-flash
+32158_right,DR1,Qwen3.5-flash
+32200_right,DR1,Qwen3.5-flash
+32298_right,DR1,Qwen3.5-flash
+90_right,DR2,Qwen3.5-flash
+286_right,DR2,Qwen3.5-flash
+1922_right,DR2,Qwen3.5-flash
+2276_left,DR2,Qwen3.5-flash
+2299_left,DR2,Qwen3.5-flash
+15222_right,DR2,Qwen3.5-flash
+15385_left,DR2,Qwen3.5-flash
+15594_right,DR2,Qwen3.5-flash
+15640_left,DR2,Qwen3.5-flash
+15696_left,DR2,Qwen3.5-flash
+15696_right,DR2,Qwen3.5-flash
+15896_left,DR2,Qwen3.5-flash
+16090_left,DR2,Qwen3.5-flash
+16184_left,DR2,Qwen3.5-flash
+19266_right,DR2,Qwen3.5-flash
+22015_left,DR2,Qwen3.5-flash
+27814_right,DR2,Qwen3.5-flash
+28249_left,DR2,Qwen3.5-flash
+28357_left,DR2,Qwen3.5-flash
+28582_left,DR2,Qwen3.5-flash
+29777_right,DR2,Qwen3.5-flash
+29883_left,DR2,Qwen3.5-flash
+29883_right,DR2,Qwen3.5-flash
+29885_left,DR2,Qwen3.5-flash
+29919_left,DR2,Qwen3.5-flash
+29946_right,DR2,Qwen3.5-flash
+30067_right,DR2,Qwen3.5-flash
+30104_left,DR2,Qwen3.5-flash
+30104_right,DR2,Qwen3.5-flash
+30121_right,DR2,Qwen3.5-flash
+30144_right,DR2,Qwen3.5-flash
+30157_left,DR2,Qwen3.5-flash
+30224_left,DR2,Qwen3.5-flash
+30230_left,DR2,Qwen3.5-flash
+30295_right,DR2,Qwen3.5-flash
+30300_left,DR2,Qwen3.5-flash
+30309_right,DR2,Qwen3.5-flash
+454_right,DR3,Qwen3.5-flash
+748_left,DR3,Qwen3.5-flash
+748_right,DR3,Qwen3.5-flash
+769_right,DR3,Qwen3.5-flash
+1561_right,DR3,Qwen3.5-flash
+4833_right,DR3,Qwen3.5-flash
+4841_right,DR3,Qwen3.5-flash
+5253_right,DR3,Qwen3.5-flash
+5450_left,DR3,Qwen3.5-flash
+18046_right,DR3,Qwen3.5-flash
+18591_left,DR3,Qwen3.5-flash
+19097_left,DR3,Qwen3.5-flash
+19097_right,DR3,Qwen3.5-flash
+19395_left,DR3,Qwen3.5-flash
+20581_right,DR3,Qwen3.5-flash
+20675_right,DR3,Qwen3.5-flash
+21116_right,DR3,Qwen3.5-flash
+21233_right,DR3,Qwen3.5-flash
+21430_right,DR3,Qwen3.5-flash
+21825_right,DR3,Qwen3.5-flash
+21957_left,DR3,Qwen3.5-flash
+21957_right,DR3,Qwen3.5-flash
+26553_left,DR3,Qwen3.5-flash
+27108_right,DR3,Qwen3.5-flash
+27224_right,DR3,Qwen3.5-flash
+28975_right,DR3,Qwen3.5-flash
+29375_right,DR3,Qwen3.5-flash
+30396_right,DR3,Qwen3.5-flash
+30495_left,DR3,Qwen3.5-flash
+34547_left,DR3,Qwen3.5-flash
+34547_right,DR3,Qwen3.5-flash
+34851_right,DR3,Qwen3.5-flash
+34863_right,DR3,Qwen3.5-flash
+34918_left,DR3,Qwen3.5-flash
+35220_left,DR3,Qwen3.5-flash
+35220_right,DR3,Qwen3.5-flash
+35285_left,DR3,Qwen3.5-flash
+35378_right,DR3,Qwen3.5-flash
+35422_left,DR3,Qwen3.5-flash
+35422_right,DR3,Qwen3.5-flash
+35850_left,DR3,Qwen3.5-flash
+35850_right,DR3,Qwen3.5-flash
+35867_right,DR3,Qwen3.5-flash
+35993_left,DR3,Qwen3.5-flash
+35993_right,DR3,Qwen3.5-flash
+36144_left,DR3,Qwen3.5-flash
+36606_right,DR3,Qwen3.5-flash
+36657_left,DR3,Qwen3.5-flash
+36657_right,DR3,Qwen3.5-flash
+36692_left,DR3,Qwen3.5-flash
+36692_right,DR3,Qwen3.5-flash
+306_right,DR4,Qwen3.5-flash
+16392_right,DR4,Qwen3.5-flash
+18544_left,DR4,Qwen3.5-flash
+19347_right,DR4,Qwen3.5-flash
+19395_right,DR4,Qwen3.5-flash
+20855_left,DR4,Qwen3.5-flash
+20855_right,DR4,Qwen3.5-flash
+21489_right,DR4,Qwen3.5-flash
+21860_right,DR4,Qwen3.5-flash
+29208_right,DR4,Qwen3.5-flash
+35461_left,DR4,Qwen3.5-flash
+35694_left,DR4,Qwen3.5-flash
+35694_right,DR4,Qwen3.5-flash
+36676_right,DR4,Qwen3.5-flash
+36722_right,DR4,Qwen3.5-flash
+36829_left,DR4,Qwen3.5-flash
+38595_right,DR4,Qwen3.5-flash
+39199_right,DR4,Qwen3.5-flash
+40917_left,DR4,Qwen3.5-flash
+42442_right,DR4,Qwen3.5-flash
+42825_right,DR4,Qwen3.5-flash

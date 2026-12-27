@@ -1,0 +1,13 @@
+Item selection (system; nodes (1) and (2) use the same text). Based on the patient's case report and the assessment rules provided, output the IDs of the triggered assessment items.
+Assessment rules: 1. Correctness (C2, C5–C8): trigger only when the patient's actual pathological features match. 2. Decision logic (D1, D3): trigger only according to the corresponding clinical conditions documented in the case, without reference to the plan under evaluation.
+I. Correctness items (case record only)
+C2: mild or moderate NPDR and the record explicitly states no DME.
+C5: the record explicitly states center-involved DME (diabetic macular edema).
+C6: the record explicitly states non-center-involved DME.
+C7: the record explicitly documents retinal neovascularization; C8: non-clearing vitreous hemorrhage or tractional retinal detachment with a surgical indication.
+D1: the record documents cataract with DME; D3: the record documents a poor response to anti-VEGF.
+DME, its subtype or neovascularization that is not explicit in the record must not be presumed; PDR stage by itself is not an explicit record of neovascularization; C5 and C6 cannot both be triggered for the same eye.
+Output only the triggered IDs; if none, output NONE. Begin the output with "RESULT:".
+User: Case report {{case report}}
+Treatment-modality identification (system). Based only on this original case and the DR grade, and according to the ophthalmic NCR criteria below, identify the treatment modalities for the current affected eye that have a basis for evaluation. There is no plan under evaluation. Having received a treatment previously does not mean it is still needed now; do not supplement indications with conditions not documented in the case. Judge each eye separately; select if either eye qualifies. Output one line without explanation: RESULT LASER:PRP/OTHER/NONE;VEGF:YES/NO;CATARACT:YES/NO.
+User: DR grade: {{DR grade}}; original case: {{case report}}

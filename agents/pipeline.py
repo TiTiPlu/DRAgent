@@ -36,10 +36,10 @@ SELECTED_DR_TYPES = ["DR-1", "DR-2", "DR-3", "DR-4"]
 IMAGE_ROOTS = [
     os.environ.get("DR_DATA_ROOT", "./data"),
 ]
-FFA_CAPTIONS_JSON = os.environ.get("FFA_CAPTIONS_JSON", "./data/captions.json")
+CAPTIONS_JSON = os.getenv("EYEGRAPH_CAPTIONS_JSON", os.getenv("FFA_CAPTIONS_JSON", "./data/captions.json"))
 
 # Backbone LLM for clinical-record generation (outpatient physician agent).
-# Swap REPORT_MODEL to reproduce the other backbones reported in the paper.
+# Keep this and the nurse fixed at GPT-5 when changing specialist backbones.
 LLM_BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1")
 LLM_API_KEY = os.environ["LLM_API_KEY"]
 REPORT_MODEL = os.environ.get("REPORT_MODEL", "gpt-5")
@@ -56,14 +56,14 @@ ENDO_EXPERT_KEY = os.environ["DIFY_ENDOCRINOLOGIST_KEY"]     # endocrinologist.y
 MED_EXPERT_KEY = os.environ["DIFY_PHARMACIST_KEY"]           # pharmacist.yml
 INTEG_KEY = os.environ["DIFY_NURSE_KEY"]                     # nurse.yml
 
-# Plan distillation (Methods 4.3.2)
+# Plan distillation (Methods 4.5)
 DISTILL_URL = os.environ.get("DISTILL_URL", "https://api.deepseek.com/v1/chat/completions")
 DISTILL_API_KEY = os.environ["DISTILL_API_KEY"]
 DISTILL_MODEL = os.environ.get("DISTILL_MODEL", "deepseek-chat")
 
 MAX_RETRIES = 5
 API_CALL_DELAY = 1
-MAX_ROUNDS = 3             # discussion rounds per specialist (Methods 4.2.3)
+MAX_ROUNDS = 3             # discussion rounds per specialist (Methods 4.2)
 WORKERS = 8
 # ---------------------------------------------------------------------------
 
@@ -76,9 +76,9 @@ HEADERS_INTEG = {"Authorization": f"Bearer {INTEG_KEY}", "Content-Type": "applic
 
 # ---------------------- Outpatient physician: clinical record ----------------------
 class ReportGenerator:
-    """Generates a structured clinical record from a fundus image (Methods 4.1.2)."""
+    """Generates a structured clinical record from a fundus image (Methods 4.1)."""
 
-    def __init__(self, json_path=FFA_CAPTIONS_JSON):
+    def __init__(self, json_path=CAPTIONS_JSON):
         self.model = REPORT_MODEL
         self.ffa_data = self._load_ffa_json(json_path)
 
@@ -93,11 +93,11 @@ class ReportGenerator:
 
     @staticmethod
     def _get_ffa_caption(image_name, ffa_data):
-        base_name = os.path.splitext(image_name)[0]
+        base_name = Path(image_name).stem
         for key, caption in ffa_data.items():
-            if base_name in key:
+            if base_name == Path(key).stem:
                 return caption
-        return "无相关辅助造影特征"
+        return "无相关辅助特征"
 
     @staticmethod
     def _generate_patient_vars(image_name, severity):
@@ -159,7 +159,7 @@ class ReportGenerator:
 - 糖尿病病程：{duration}年
 - 糖化血红蛋白(HbA1c)：{hba1c}%
 - 合并症：{comorbidity} （注：若为"RANDOM_OPEN"，请结合临床随机生成一种合并症。且禁止出现"RANDOM_OPEN"等指令字眼）
-- 【辅助特征（FFA造影英文描述）】：{ffa_caption}
+- 【辅助特征（EyeGraph 辅助报告）】：{ffa_caption}
 
 [生成要求]
 1. 跨模态病理转译：
@@ -288,7 +288,7 @@ def _parse_workflow_sse(response):
 
 
 def call_style_transfer(sentence: str) -> str:
-    """Rewrite one finding using the DR terminology library (Methods 4.1.2)."""
+    """Rewrite one finding using the DR terminology library (Methods 4.1)."""
     headers = {"Authorization": f"Bearer {STYLE_TRANSFER_KEY}", "Content-Type": "application/json"}
     payload = {"inputs": {"GPT_report": sentence}, "response_mode": "streaming", "user": "style_user"}
     for _ in range(MAX_RETRIES):
@@ -478,17 +478,16 @@ def nurse_consolidate(base_plan, new_input, task_type, pid):
 # ----------------------------- Multi-round discussion -----------------------------
 def expert_discussion(ask_expert, uid, patient, plan, initial_query, follow_up_query,
                       max_rounds=MAX_ROUNDS):
-    """One ophthalmologist-specialist discussion (Methods 4.2.3).
+    """One ophthalmologist-specialist discussion (Methods 4.2).
 
-    Ends when the specialist raises no objection, or after max_rounds.
+    Ends on explicit agreement or after max_rounds. The boolean indicates
+    execution success, not consensus; retain the last revision at the cap.
     On abort, the ophthalmologist's plan is retained.
     """
     current_plan = plan
     history = []
     expert_conv = eye_conv = None
     aborted = False
-
-    objection_markers = ["否", "不完全", "不赞同", "不同意", "不支持", "不认同", "反对", "有异议"]
 
     for rnd in range(1, max_rounds + 1):
         query = initial_query if rnd == 1 else follow_up_query.format(feedback=history[-1])
@@ -500,7 +499,8 @@ def expert_discussion(ask_expert, uid, patient, plan, initial_query, follow_up_q
             expert_conv = new_id
         history.append(feedback)
 
-        if not any(w in feedback for w in objection_markers):
+        if re.match(r"^(?:是的?|(?:我)?完全(?:赞同|同意)|yes)(?:$|[\s，,。.!！:：])",
+                    feedback.strip().strip('*"“”'), re.I):
             return current_plan, True   # consensus reached
 
         eye_query = (

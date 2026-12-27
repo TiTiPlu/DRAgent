@@ -1,0 +1,12 @@
+System. Assess each trigger using only the case report. Mark an item TRUE only if the record explicitly supports all its conditions; missing information establishes neither presence nor absence.
+X1: T2DM, no metformin contraindication, and no ASCVD or high ASCVD risk, heart failure or CKD, and no overweight or obesity.
+X2: T2DM with ASCVD or high ASCVD risk; high risk means age ≥55 years with at least two of obesity, hypertension, smoking, dyslipidemia or albuminuria.
+X3: T2DM with heart failure. X4: T2DM with CKD.
+X5: already receiving dual glucose-lowering therapy, with glycemia still not at target.
+X6: after triple glucose-lowering therapy, glycemia still not at target.
+X7: newly diagnosed T2DM, HbA1c ≥9.0% or fasting plasma glucose ≥11.1 mmol/L, together with marked hyperglycemic symptoms.
+X8: marked weight loss without an obvious precipitant.
+X9: T2DM with ASCVD and no statin contraindication.
+X10: T2DM with hypertension and blood pressure persistently ≥160/100 mmHg.
+For X1, both diabetes type and weight status must be documented. For X2, high risk requires documented age and at least two listed risk factors. A denial of kidney disease does not trigger X4. X6 requires failure to reach target on triple therapy; X7 requires a new diagnosis, the glycemic threshold and marked symptoms together.
+User: Case report: {{case report}}. For each X item, report TRUE or FALSE and quote the supporting text verbatim where available. Pass only TRUE items to Stage 2 alongside A1, A2, U1 and U2.

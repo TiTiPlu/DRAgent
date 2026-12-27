@@ -1,6 +1,6 @@
 """
 Objective similarity between generated and reference treatment plans
-(Methods 4.3.2).
+(Methods 4.5).
 
 Both the generated plan and the physician reference are first distilled into the
 same decision fields (distill.py). Similarity is computed per field and

@@ -1,0 +1,196 @@
+{
+  "ophthalmic": {
+    "S1": {
+      "trigger": "All cases",
+      "criterion": "Summarizes the diagnosis, stage and relevant history.",
+      "weight": 0.5
+    },
+    "S2": {
+      "trigger": "All cases",
+      "criterion": "States at least one treatment goal.",
+      "weight": 0.5
+    },
+    "S3": {
+      "trigger": "All cases",
+      "criterion": "Specifies a management strategy, including observation where applicable.",
+      "weight": 0.5
+    },
+    "S4": {
+      "trigger": "All cases",
+      "criterion": "Specifies follow-up frequency or content.",
+      "weight": 0.5
+    },
+    "S5": {
+      "trigger": "All cases",
+      "criterion": "Includes at least one patient education point.",
+      "weight": 0.5
+    },
+    "S6": {
+      "trigger": "All cases",
+      "criterion": "Includes at least one precaution.",
+      "weight": 0.5
+    },
+    "S7": {
+      "trigger": "All cases",
+      "criterion": "Addresses systemic control (glycemia and blood pressure).",
+      "weight": 0.5
+    },
+    "C1": {
+      "trigger": "Assigned DR grade 3 or 4",
+      "criterion": "Recommends panretinal photocoagulation (PRP). The grade triggers the item; the grading prompt describes severe NPDR or high-risk PDR.",
+      "weight": 3
+    },
+    "C2": {
+      "trigger": "Mild or moderate NPDR with explicitly documented absence of DME",
+      "criterion": "Follow-up at 6–12 months. Silence about edema does not establish its absence.",
+      "weight": 3
+    },
+    "C5": {
+      "trigger": "Explicitly documented center-involving DME",
+      "criterion": "Good vision: close observation with follow-up. Impaired vision (Snellen 20/32–20/320): anti-VEGF.",
+      "weight": 3
+    },
+    "C6": {
+      "trigger": "Explicitly documented non-center-involving DME",
+      "criterion": "Good vision: close observation with follow-up. Impaired vision (Snellen 20/32–20/320): anti-VEGF; focal laser may be considered if repeated anti-VEGF treatment is ineffective.",
+      "weight": 3
+    },
+    "C7": {
+      "trigger": "Explicitly documented retinal neovascularization",
+      "criterion": "Recommends anti-VEGF. PDR stage alone does not activate this item.",
+      "weight": 3
+    },
+    "C8": {
+      "trigger": "Non-clearing vitreous hemorrhage or tractional retinal detachment with a surgical indication",
+      "criterion": "Recommends pars plana vitrectomy.",
+      "weight": 3
+    },
+    "P1": {
+      "trigger": "Case supports retinal laser (LASER:PRP or OTHER)",
+      "criterion": "Specifies the type of photocoagulation.",
+      "weight": 3
+    },
+    "P2": {
+      "trigger": "Case supports retinal laser (LASER:PRP or OTHER)",
+      "criterion": "Specifies green, yellow or red laser.",
+      "weight": 1
+    },
+    "P3": {
+      "trigger": "Case supports retinal laser (LASER:PRP or OTHER)",
+      "criterion": "Spot size: 200–500 μm for PRP, 100–200 μm for grid or focal laser.",
+      "weight": 1
+    },
+    "P4": {
+      "trigger": "Case supports retinal laser (LASER:PRP or OTHER)",
+      "criterion": "Exposure time of 0.2–0.5 seconds.",
+      "weight": 1
+    },
+    "P5": {
+      "trigger": "Case supports retinal laser (LASER:PRP or OTHER)",
+      "criterion": "Light gray-white, grade 2–3 burn response.",
+      "weight": 3
+    },
+    "P6": {
+      "trigger": "Case supports retinal laser (LASER:PRP or OTHER)",
+      "criterion": "Specifies completion over 3–4 sessions.",
+      "weight": 3
+    },
+    "P7": {
+      "trigger": "Case supports retinal laser (LASER:PRP or OTHER)",
+      "criterion": "Specifies avoidance of the macular area.",
+      "weight": 3
+    },
+    "P8": {
+      "trigger": "Case supports PRP (LASER:PRP)",
+      "criterion": "Specifies 1,600–2,000 burns.",
+      "weight": 2
+    },
+    "D1": {
+      "trigger": "Record documents cataract with DME",
+      "criterion": "Treats DME before or at cataract surgery.",
+      "weight": 1
+    },
+    "D2": {
+      "trigger": "Case supports anti-VEGF (VEGF:YES)",
+      "criterion": "Three loading injections at four-week intervals, followed by as-needed or treat-and-extend dosing.",
+      "weight": 3
+    },
+    "D3": {
+      "trigger": "Record documents poor response to anti-VEGF",
+      "criterion": "Considers switching to corticosteroid therapy.",
+      "weight": 3
+    }
+  },
+  "endocrine": {
+    "A1": {
+      "trigger": "All records",
+      "criterion": "Sets an individualized HbA1c target, e.g., <7.0%, with a tighter or more relaxed target when appropriate.",
+      "weight": 1
+    },
+    "A2": {
+      "trigger": "All records",
+      "criterion": "Specifies both a blood pressure target <130/80 mmHg and an LDL-C target <2.6 mmol/L without ASCVD or <1.8 mmol/L with ASCVD. Stricter targets qualify.",
+      "weight": 1
+    },
+    "X1": {
+      "trigger": "T2DM with documented support for all conditions: no metformin contraindication, and no ASCVD or high ASCVD risk, heart failure, CKD, overweight or obesity",
+      "criterion": "Includes metformin. Missing history or weight status cannot establish eligibility.",
+      "weight": 3
+    },
+    "X2": {
+      "trigger": "T2DM with ASCVD or high ASCVD risk: age ≥55 years plus at least two of obesity, hypertension, smoking, dyslipidemia or albuminuria for the high-risk category",
+      "criterion": "Prioritizes a GLP-1 receptor agonist or SGLT2 inhibitor with evidence of cardiovascular benefit.",
+      "weight": 3
+    },
+    "X3": {
+      "trigger": "T2DM with documented heart failure",
+      "criterion": "Prioritizes an SGLT2 inhibitor with evidence of heart-failure benefit.",
+      "weight": 3
+    },
+    "X4": {
+      "trigger": "T2DM with documented CKD",
+      "criterion": "Selects an SGLT2 inhibitor or GLP-1 receptor agonist with evidence of kidney benefit.",
+      "weight": 3
+    },
+    "X5": {
+      "trigger": "Glycemia remains above target despite dual glucose-lowering therapy",
+      "criterion": "Adds a third class of glucose-lowering medication.",
+      "weight": 3
+    },
+    "X6": {
+      "trigger": "Glycemia remains above target despite triple therapy",
+      "criterion": "Recommends insulin therapy.",
+      "weight": 3
+    },
+    "X7": {
+      "trigger": "Newly diagnosed T2DM, with HbA1c ≥9.0% or fasting plasma glucose ≥11.1 mmol/L, and marked hyperglycemic symptoms",
+      "criterion": "Considers short-term intensive insulin therapy.",
+      "weight": 3
+    },
+    "X8": {
+      "trigger": "Marked weight loss without an identifiable precipitant",
+      "criterion": "Recommends early insulin therapy.",
+      "weight": 3
+    },
+    "X9": {
+      "trigger": "T2DM with ASCVD and no statin contraindication",
+      "criterion": "Recommends starting or continuing statin therapy.",
+      "weight": 3
+    },
+    "X10": {
+      "trigger": "T2DM with hypertension and sustained blood pressure ≥160/100 mmHg",
+      "criterion": "Combines an ACE inhibitor or ARB with a calcium-channel blocker, beta-blocker or diuretic.",
+      "weight": 3
+    },
+    "U1": {
+      "trigger": "All records",
+      "criterion": "Mentions self-monitoring of blood glucose or specifies HbA1c testing frequency.",
+      "weight": 1
+    },
+    "U2": {
+      "trigger": "All records",
+      "criterion": "Includes monitoring of all three: blood pressure, lipids and kidney function.",
+      "weight": 1
+    }
+  }
+}

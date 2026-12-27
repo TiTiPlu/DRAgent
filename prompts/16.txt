@@ -1,0 +1,26 @@
+Based on the content of the treatment plan provided to you, extract only the key information of each section according to the specified template. Keep the content concise. The distillation must address the current treatment only and must not include hypothetical scenarios. Follow the template exactly: if an item does not appear, do not omit it — write "None" after it. Remove the parenthesized guidance when generating.
+### I. Disease diagnosis (brief)
+- Disease name:
+- Description of the condition:
+### II. Treatment principles
+### III. Treatment plan (write "None" if not mentioned)
+- Is laser surgery currently required: Yes / No
+- Surgery type:
+- Laser type:
+- Spot size:
+- Power:
+- Exposure time:
+- Treatment staging:
+- Avoidance zone:
+- Total number of laser spots:
+- Other surgery:
+### IV. Medication (write "None" if not mentioned)
+- Is anti-VEGF currently used: Yes / No
+- Anti-VEGF regimen:
+- Other drugs:
+### V. Glycemic / blood-pressure control
+### VI. Follow-up plan
+- Follow-up frequency:
+- Follow-up items:
+### VII. Patient education
+### VIII. Precautions
