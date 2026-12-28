@@ -4,8 +4,10 @@ import csv
 import json
 import os
 import sys
+import tempfile
 import unittest
 from collections import Counter
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from agents.comparators import direct, single_rag
@@ -21,6 +23,29 @@ class WorkflowTests(unittest.TestCase):
              patch.dict(sys.modules, {"requests": Mock(), "pandas": Mock()}):
             from agents import pipeline
         cls.pipeline = pipeline
+
+    def test_eye_findings_markdown_and_inline_fields(self):
+        for section in (
+            "- [ ] **视盘**：甲\n* **黄斑**: 乙\n- **视网膜**丙",
+            "- 视盘：甲 - 黄斑区:乙 - 视网膜：丙",
+            r"* **\*\*视盘\*\***：甲" + "\n黄斑：乙\n视网膜：丙",
+        ):
+            with self.subTest(section=section):
+                record = f"## 5. 眼部检查\n{section}\n## 6. 诊断"
+                self.assertEqual(self.pipeline.extract_eye_exam_sections(record), ("甲", "乙", "丙"))
+
+    def test_eye_writeback_only_updates_matched_values(self):
+        record = ("视盘：甲\r\n## 5. 眼部检查\r\n视盘：甲\r\n  - **黄斑**：  \r\n"
+                  "  - **视网膜**：\r\n    - 乙\r\n    - 丙\r\n## 6. 诊断\r\n视盘：甲")
+        expected = ("视盘：甲\r\n## 5. 眼部检查\r\n视盘：新描述\r\n  - **黄斑**：  \r\n"
+                    "  - **视网膜**：\r\n    - 丁\r\n    - 戊\r\n## 6. 诊断\r\n视盘：甲")
+        replies = {"视盘：甲": "视盘：新描述", "视网膜：- 乙\r\n    - 丙": "视网膜：- 丁\r\n    - 戊"}
+        with tempfile.TemporaryDirectory() as folder, \
+             patch.object(self.pipeline, "call_style_transfer", side_effect=replies.__getitem__):
+            path = Path(folder) / "record.md"
+            path.write_bytes(record.encode())
+            self.assertTrue(self.pipeline.apply_style_transfer(str(path)))
+            self.assertEqual(path.read_bytes(), expected.encode())
 
     def test_report_request(self):
         p = self.pipeline

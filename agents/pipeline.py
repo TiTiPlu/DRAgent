@@ -259,26 +259,35 @@ class ReportGenerator:
 
 
 # ------------------------- Style transfer and CSV export -------------------------
-def extract_eye_exam_sections(content: str) -> Tuple[str, str, str]:
-    """Pull the optic disc / macula / retina findings out of the record."""
+_EYE_LABEL = r"[\\*]*(视盘|黄斑|视网膜)(?:区)?(?:[\\*]*[ \t]*[：:]\**|[\\*]+)"
+_EYE_LIST_ITEM = rf"[-*] (?!{_EYE_LABEL})"
+_EYE_FIELD = re.compile(
+    r"(?:^[ \t]*(?:[-*][ \t]+)?(?:\[[ xX]\][ \t]*)?|[ \t]+-[ \t]+)"
+    rf"{_EYE_LABEL}[ \t]*"
+    # A finding may be an indented list or share a line with the next field.
+    rf"(?:\r?\n[ \t]+(?={_EYE_LIST_ITEM}))?"
+    rf"(?P<value>[^\r\n]*?(?:\r?\n[ \t]+{_EYE_LIST_ITEM}[^\r\n]+)*)"
+    rf"(?=[ \t]+-[ \t]+{_EYE_LABEL}|[ \t]*\r?$)", re.MULTILINE,
+)
+
+
+def _eye_exam_fields(content: str):
+    """Keep offsets in the original Markdown for both extraction and writeback."""
     start = re.search(r"5\.\s*眼部检查", content)
     if not start:
-        return "未找到描述", "未找到描述", "未找到描述"
-    section = content[start.end():]
-    end = re.search(r"6\.\s*诊断", section)
-    if end:
-        section = section[:end.start()]
+        return {}
+    end = re.compile(r"6\.\s*诊断").search(content, start.end())
+    fields = {}
+    for match in _EYE_FIELD.finditer(content, start.end(), end.start() if end else len(content)):
+        if match["value"]:
+            fields.setdefault(match[1], match)
+    return fields
 
-    patterns = {
-        "视盘": r"视盘[：:]\s*(.*?)(?=\n\s*[黄斑视网膜]|$)",
-        "黄斑": r"黄斑[：:]\s*(.*?)(?=\n\s*[视盘视网膜]|$)",
-        "视网膜": r"视网膜[：:]\s*(.*?)(?=\n\s*[视盘黄斑]|$)",
-    }
-    out = {}
-    for key, pat in patterns.items():
-        m = re.search(pat, section, re.DOTALL)
-        out[key] = m.group(1).strip() if m else "未找到描述"
-    return out["视盘"], out["黄斑"], out["视网膜"]
+
+def extract_eye_exam_sections(content: str) -> Tuple[str, str, str]:
+    """Pull the optic disc / macula / retina findings out of the record."""
+    fields = _eye_exam_fields(content)
+    return tuple(fields[k]["value"] if k in fields else "未找到描述" for k in ("视盘", "黄斑", "视网膜"))
 
 
 def _parse_workflow_sse(response):
@@ -321,17 +330,19 @@ def call_style_transfer(sentence: str) -> str:
 
 def apply_style_transfer(file_path: str) -> bool:
     try:
-        with open(file_path, "r", encoding="utf-8") as f:
+        with open(file_path, "r", encoding="utf-8", newline="") as f:
             content = f.read()
-        disc, mac, retina = extract_eye_exam_sections(content)
-        new_disc = call_style_transfer(f"视盘：{disc}").replace("视盘：", "").strip()
-        new_mac = call_style_transfer(f"黄斑：{mac}").replace("黄斑：", "").strip()
-        new_retina = call_style_transfer(f"视网膜：{retina}").replace("视网膜：", "").strip()
-        content = (content
-                   .replace(f"视盘：{disc}", f"视盘：{new_disc}")
-                   .replace(f"黄斑：{mac}", f"黄斑：{new_mac}")
-                   .replace(f"视网膜：{retina}", f"视网膜：{new_retina}"))
-        with open(file_path, "w", encoding="utf-8") as f:
+        edits = []
+        for key, match in _eye_exam_fields(content).items():
+            reply = call_style_transfer(f"{key}：{match['value']}")
+            value = re.sub(rf"^{key}[：:]", "", reply.strip()).strip()
+            if value and value != match["value"]:
+                edits.append((*match.span("value"), value))
+        if not edits:
+            return True
+        for start, end, value in reversed(edits):
+            content = content[:start] + value + content[end:]
+        with open(file_path, "w", encoding="utf-8", newline="") as f:
             f.write(content)
         return True
     except Exception:
