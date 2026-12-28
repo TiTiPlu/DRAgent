@@ -237,9 +237,11 @@ class ReportGenerator:
                         "url": f"data:image/jpeg;base64,{self.encode_image(image_path)}"}},
                 ],
             }],
-            "max_tokens": 10000,
-            "temperature": 0.4,
         }
+        if self.model.startswith("gpt-5"):
+            payload["max_completion_tokens"] = 10000
+        else:
+            payload.update(max_tokens=10000, temperature=0.4)
         headers = {"Authorization": f"Bearer {LLM_API_KEY}", "Content-Type": "application/json"}
 
         for attempt in range(MAX_RETRIES):
@@ -388,18 +390,21 @@ def _parse_sse(response):
         try:
             event = json.loads(payload)
         except json.JSONDecodeError:
-            continue
+            return None, None
         etype = event.get("event", "")
+        if etype == "error" or (etype == "workflow_finished" and
+                                event.get("data", {}).get("status") != "succeeded"):
+            return None, None
         if etype == "message":
             if event.get("answer"):
                 chunks.append(event["answer"])
         elif etype == "message_end":
             conv_id = event.get("conversation_id") or conv_id
-            break
+            answer = "".join(chunks)
+            return (answer, conv_id) if answer.strip() else (None, None)
         if not conv_id:
             conv_id = event.get("conversation_id")
-    answer = "".join(chunks)
-    return (answer or None), conv_id
+    return None, None
 
 
 def call_agent(headers, data, name, conversation_id=None):

@@ -37,7 +37,7 @@ class Case(NamedTuple):
 
 def iter_cases(run_root: str, report_root: str | None, layout: str,
                stage: str = "final", models=None,
-               model_name: str | None = None) -> Iterator[Case]:
+               model_name: str | None = None, *, strict: bool = False) -> Iterator[Case]:
     """Yield one Case per (model, grade, case_id).
 
     layout: "agent" for the DRAgent tree, "llm" for the flat tree.
@@ -94,6 +94,8 @@ def iter_cases(run_root: str, report_root: str | None, layout: str,
                         raise ValueError("report_root is required for the llm layout")
                     report_path = os.path.join(report_root, grade, case_id, REPORT_FILENAME)
                 if not os.path.exists(plan_path) or not os.path.exists(report_path):
+                    if strict:
+                        raise FileNotFoundError(plan_path if not os.path.exists(plan_path) else report_path)
                     continue
 
                 yield Case(model, grade, case_id, plan_path, report_path)

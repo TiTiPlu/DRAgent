@@ -18,7 +18,7 @@ Usage:
 """
 
 import argparse
-import os
+import math
 import re
 import warnings
 
@@ -99,29 +99,20 @@ def bleu_scores(gen: str, ref: str) -> dict:
     sm = SmoothingFunction().method1
     ws = {1: (1, 0, 0, 0), 2: (0.5, 0.5, 0, 0),
           3: (1/3, 1/3, 1/3, 0), 4: (0.25, 0.25, 0.25, 0.25)}
-    try:
-        return {f"bleu-{n}": sentence_bleu([r], g, weights=ws[n], smoothing_function=sm)
-                for n in range(1, 5)}
-    except Exception:
-        return {f"bleu-{n}": 0.0 for n in range(1, 5)}
+    return {f"bleu-{n}": sentence_bleu([r], g, weights=ws[n], smoothing_function=sm)
+            for n in range(1, 5)}
 
 
 def rouge_l(gen: str, ref: str) -> float:
     if not gen.strip() or not ref.strip():
         return 0.0
-    try:
-        return Rouge().get_scores(tokenize(gen), tokenize(ref))[0]["rouge-l"]["f"]
-    except Exception:
-        return 0.0
+    return Rouge().get_scores(tokenize(gen), tokenize(ref))[0]["rouge-l"]["f"]
 
 
 def meteor(gen: str, ref: str) -> float:
     if not gen.strip() or not ref.strip():
         return 0.0
-    try:
-        return meteor_score([tokenize(ref).split()], tokenize(gen).split())
-    except Exception:
-        return 0.0
+    return meteor_score([tokenize(ref).split()], tokenize(gen).split())
 
 
 def main():
@@ -141,7 +132,7 @@ def main():
     args = ap.parse_args()
 
     cases = list(iter_cases(args.run_root, args.report_root, args.layout,
-                            args.stage, args.models, args.model_name))
+                            args.stage, args.models, args.model_name, strict=True))
     print(f"{len(cases)} cases", flush=True)
     if not cases:
         raise SystemExit(
@@ -156,11 +147,12 @@ def main():
     for case in cases:
         gen_path = distilled_path(case, args.layout)
         ref_path = resolve_reference_path(args.ref_root, case.grade, case.case_id)
-        if not os.path.exists(gen_path) or not os.path.exists(ref_path):
-            continue
-
         gen = parse_fields(read(gen_path))
         ref = parse_fields(read(ref_path))
+        for path, fields in ((gen_path, gen), (ref_path, ref)):
+            missing = [key for key in WEIGHTS if not fields[key].strip()]
+            if missing:
+                raise ValueError(f"{path}: missing decision fields: {', '.join(missing)}")
 
         # BERTScore is batched across all weighted fields of this case.
         pairs = [(f, gen[f], ref[f]) for f in WEIGHTS
@@ -168,7 +160,7 @@ def main():
         bert = {}
         if pairs:
             _, _, f1 = scorer.score([p[1] for p in pairs], [p[2] for p in pairs])
-            bert = {p[0]: float(v) for p, v in zip(pairs, f1)}
+            bert = {p[0]: float(v) for p, v in zip(pairs, f1, strict=True)}
 
         weighted = {m: 0.0 for m in METRICS}
         for field, w in WEIGHTS.items():
@@ -176,8 +168,10 @@ def main():
             s = bleu_scores(g, r)
             s["rouge-l"] = rouge_l(g, r)
             s["meteor"] = meteor(g, r)
-            s["bertscore-f1"] = bert.get(field, 0.0)
+            s["bertscore-f1"] = bert[field]
             for m in METRICS:
+                if not math.isfinite(s[m]):
+                    raise ValueError(f"{case.case_id}: invalid {m} for {field}")
                 weighted[m] += w * s[m]
 
         rows.append({"model": case.model, "grade": case.grade, "case_id": case.case_id,

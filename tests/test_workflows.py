@@ -9,17 +9,48 @@ from collections import Counter
 from unittest.mock import Mock, patch
 
 from agents.comparators import direct, single_rag
-from evaluation import scoring
+from evaluation import loader, scoring
 
 
 class WorkflowTests(unittest.TestCase):
-    def test_pipeline(self):
+    @classmethod
+    def setUpClass(cls):
         keys = ("LLM_API_KEY DISTILL_API_KEY DIFY_STYLE_TRANSFER_KEY DIFY_OPHTHALMOLOGIST_KEY "
                 "DIFY_LASER_SURGEON_KEY DIFY_ENDOCRINOLOGIST_KEY DIFY_PHARMACIST_KEY DIFY_NURSE_KEY")
         with patch.dict(os.environ, dict.fromkeys(keys.split(), "test")), \
              patch.dict(sys.modules, {"requests": Mock(), "pandas": Mock()}):
             from agents import pipeline
+        cls.pipeline = pipeline
 
+    def test_report_request(self):
+        p = self.pipeline
+        with patch.object(p.ReportGenerator, "_load_ffa_json", return_value={"17_right": "caption"}), \
+             patch.object(p.ReportGenerator, "encode_image", return_value="aW1n"), \
+             patch.object(p.requests, "post") as post, patch.object(p.time, "sleep"):
+            gen = p.ReportGenerator()
+            gen.model, gen.cohort = "gpt-5", "hybrid"
+            post.return_value.json.return_value = {"choices": [{"message": {"content": "record"}}]}
+            self.assertEqual(gen.generate_report("17_right.jpg", "DR1"), "record")
+            payload = post.call_args.kwargs["json"]
+            self.assertNotIn("temperature", payload)
+            self.assertNotIn("max_tokens", payload)
+            self.assertEqual(payload.get("max_completion_tokens"), 10000)
+
+    def test_chat_requires_message_end(self):
+        def parse(*events):
+            lines = ['data: {"event":"message","answer":"text","conversation_id":"id"}', *events]
+            return self.pipeline._parse_sse(Mock(iter_lines=lambda: iter(lines)))
+
+        end = 'data: {"event":"message_end"}'
+        self.assertEqual(parse(end), ("text", "id"))
+        for events in [(), ('data: [DONE]',), ('data: {"event":"error"}', end),
+                       ('data: {"event":"workflow_finished","data":{"status":"failed"}}', end),
+                       ('data: {', end)]:
+            with self.subTest(events=events):
+                self.assertEqual(parse(*events), (None, None))
+
+    def test_pipeline(self):
+        pipeline = self.pipeline
         captions = {"117_right.jpg": "other eye", "17_right.jpg": "correct eye"}
         self.assertEqual(pipeline.ReportGenerator._get_ffa_caption("17_right.jpg", captions), "correct eye")
         specialist = Mock(return_value=("否，需要修改", None))
@@ -31,6 +62,20 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(pipeline.expert_discussion(Mock(return_value=("是", None)), *args),
                              ("initial", True))
 
+    def test_metric_errors_are_not_scores(self):
+        deps = {k: Mock() for k in ("jieba", "pandas", "bert_score", "rouge_chinese",
+                                    "nltk.translate.bleu_score", "nltk.translate.meteor_score")}
+        with patch.dict(sys.modules, loader=loader, **deps):
+            from evaluation import objective_metrics as metrics
+        with patch.object(metrics, "tokenize", side_effect=LookupError("missing resource")):
+            for score in (metrics.meteor, metrics.rouge_l):
+                with self.subTest(metric=score.__name__), self.assertRaises(LookupError):
+                    score("plan", "reference")
+        with patch.object(metrics, "tokenize", str), \
+             patch.object(metrics, "sentence_bleu", side_effect=ValueError("invalid input")):
+            with self.assertRaises(ValueError):
+                metrics.bleu_scores("plan", "reference")
+
     def test_manifest(self):
         def read(name):
             with (scoring.BASE.parent / name).open(encoding="utf-8-sig", newline="") as f:
@@ -41,6 +86,7 @@ class WorkflowTests(unittest.TestCase):
         cases = {row["Case ID"]: row["DR grade"] for row in manifest}
         self.assertEqual((len(split), len(manifest), len(cases)), (588, 588, 588))
         self.assertEqual(cases, {r["case_id"]: r["dr_grade"].replace("-", "") for r in split})
+        self.assertEqual(Counter(r.get("blinded_review") for r in split), {"1": 187, "0": 401})
         self.assertEqual(Counter(r["Drafting model"] for r in manifest),
                          dict.fromkeys(["GPT-5", "Gemini 2.5 Flash", "DeepSeek-V3.1", "Qwen3.5-flash"], 147))
 
