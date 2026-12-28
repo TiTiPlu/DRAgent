@@ -34,9 +34,8 @@ including the 187 selected for blinded evaluation. [Supplementary Data 1](Supple
 lists the DR grade and the model that drafted each reference plan. Excluding
 the 147 references drafted by the backbone under evaluation leaves 441 cases.
 
-For the hybrid and large-scale datasets, use the image identifiers to retrieve
-fundus photographs from EyeQ/EyePACS, OIA-DDR, MMRDR, IDRiD or APTOS 2019
-under their respective licenses.
+Use the image identifiers to retrieve fundus photographs from the original
+datasets under their respective licenses.
 The complete dataset will be released upon acceptance.
 
 ## Setup
@@ -69,8 +68,7 @@ locally in non-thinking mode.
 ## Generate plans
 
 Place the grade-specific CSV files (`DR-1.csv` through `DR-4.csv`, columns
-`id,type,report,date`) in `DR_DATA_ROOT`. Use a separate root for each
-backbone because the pipeline caches each stage.
+`id,type,report,date`) in `DR_DATA_ROOT`. Use a separate root for each backbone.
 
 ```bash
 python agents/pipeline.py
@@ -102,8 +100,7 @@ control = single_rag(case, grade, complete, retrieve)["plan"]
 
 Set `GLM_CHAT_URL` to the full chat-completions endpoint of your local GLM-5.3
 deployment. Set `GLM_MODEL` if the deployment name differs from `GLM-5.3`,
-and `GLM_API_KEY` if required. Use de-identified inputs and keep outputs
-private because they include clinical excerpts.
+and `GLM_API_KEY` if required. Use de-identified inputs and keep outputs private.
 
 ```bash
 # Run once per case per specialty, before supplying any candidate plans.
@@ -116,8 +113,7 @@ python evaluation/scoring.py nncr --case case.txt --plan plan.txt --out plan-saf
 ```
 
 **NCR** = 100 × satisfied weight / applicable weight. The [rubric](evaluation/ncr_items.json)
-lists 24 ophthalmic and 14 endocrine criteria. Freeze the applicable criteria
-once per case and specialty, then reuse them across workflows and backbones.
+lists 24 ophthalmic and 14 endocrine criteria.
 
 **NNCR** covers 43 items. Report the proportion of plans with any hit, mean
 hits per plan, and the proportions with active decision errors or clinical
@@ -129,9 +125,8 @@ findings, not adverse events.
 
 Distill generated plans and physician reference plans into the same decision
 fields before computing weighted BLEU-1 to BLEU-4, ROUGE-L, METEOR and BERTScore-F1.
-The example uses the hybrid cohort weights. For real-world cases, use only
-the five fields with weights in the Real column of Supplementary Table 3
-when setting `WEIGHTS` in [objective_metrics.py](evaluation/objective_metrics.py).
+The example uses the hybrid cohort weights. For real-world cases, set
+[`WEIGHTS`](evaluation/objective_metrics.py) to the five values in the “Real” column of Supplementary Table 3.
 See [input layouts](evaluation/loader.py) for file names and directory structure.
 
 ```bash
