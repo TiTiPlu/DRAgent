@@ -267,10 +267,8 @@ workflow:
       width: 242
     - data:
         context:
-          enabled: true
-          variable_selector:
-          - '1745323684286'
-          - result
+          enabled: false
+          variable_selector: []
         desc: ''
         memory:
           query_prompt_template: '{{#sys.query#}}'
@@ -301,7 +299,7 @@ workflow:
 
             糖尿病眼科专家提供的治疗方案{{#1745322606486.eye_treatment#}}；
 
-            糖尿病防治指南{{#context#}}'
+            糖尿病防治指南{{#1750340826275.text#}}'
         selected: true
         title: nei_doctor
         type: llm

@@ -262,10 +262,8 @@ workflow:
       width: 242
     - data:
         context:
-          enabled: true
-          variable_selector:
-          - '1745323684286'
-          - result
+          enabled: false
+          variable_selector: []
         desc: ''
         memory:
           query_prompt_template: '{{#sys.query#}}'
@@ -296,7 +294,7 @@ workflow:
 
             糖尿病眼科专家提供的治疗方案{{#1745322606486.eye_treatment#}};
 
-            药物临床应用指南{{#context#}}'
+            药物临床应用指南{{#1750340572283.text#}}'
         selected: true
         title: medical_doctor
         type: llm
