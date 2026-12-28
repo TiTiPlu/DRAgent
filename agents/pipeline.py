@@ -80,6 +80,9 @@ class ReportGenerator:
 
     def __init__(self, json_path=CAPTIONS_JSON):
         self.model = REPORT_MODEL
+        self.cohort = os.getenv("REPORT_COHORT", "large_data")
+        if self.cohort not in ("hybrid", "large_data"):
+            raise ValueError("REPORT_COHORT must be hybrid or large_data")
         self.ffa_data = self._load_ffa_json(json_path)
 
     @staticmethod
@@ -144,11 +147,19 @@ class ReportGenerator:
         with open(image_path, "rb") as f:
             return base64.b64encode(f.read()).decode("utf-8")
 
-    def generate_report(self, image_path: str, disease_type: str) -> str:
+    def _report_prompt(self, image_path: str, disease_type: str) -> str:
         image_name = Path(image_path).name
         patient_name = Path(image_path).stem
 
         ffa_caption = self._get_ffa_caption(image_name, self.ffa_data)
+        if self.cohort == "hybrid":
+            if not ffa_caption or ffa_caption == "无相关辅助特征":
+                raise ValueError(f"Missing EyeGraph report for {image_name}")
+            template = Path(__file__).resolve().parents[1] / "prompts" / "01.txt"
+            prompt = template.read_text(encoding="utf-8").replace("{{disease condition}}", disease_type)
+            return (f"Image filename: {image_name}\n" + prompt.replace("{{image caption}}", ffa_caption)
+                    + "\nWrite the report in Chinese, including the section headings.")
+
         gender, age, duration, hba1c, comorbidity, visit_date = \
             self._generate_patient_vars(image_name, disease_type)
 
@@ -208,12 +219,14 @@ class ReportGenerator:
                 ## 6. 诊断\
                 - **初步诊断**：__________\
 """
-        final_prompt = prompt_template.format(
+        return prompt_template.format(
             patient_name=patient_name, gender=gender, severity=disease_type,
             age=age, duration=duration, hba1c=hba1c, comorbidity=comorbidity,
             ffa_caption=ffa_caption, visit_date=visit_date,
         )
 
+    def generate_report(self, image_path: str, disease_type: str) -> str:
+        final_prompt = self._report_prompt(image_path, disease_type)
         payload = {
             "model": self.model,
             "messages": [{

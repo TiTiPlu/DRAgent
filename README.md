@@ -77,7 +77,9 @@ python agents/pipeline.py
 
 To generate records from images first, enable `RUN_STEPS_1_TO_3` in
 [the pipeline](agents/pipeline.py) and set `EYEGRAPH_CAPTIONS_JSON` to a JSON file
-mapping image filenames to assistive reports.
+mapping image filenames to assistive reports. Set `REPORT_COHORT=hybrid` for
+[Prompt 1](prompts/01.txt) with the fundus image, DR grade and EyeGraph report.
+The default `large_data` mode also samples demographic and metabolic variables.
 
 ### Comparators
 
