@@ -279,7 +279,7 @@ workflow:
             model: gte-rerank
             provider: langgenius/tongyi/tongyi
           score_threshold: null
-          top_k: 4
+          top_k: 3
         query_attachment_selector: []
         query_variable_selector:
         - '1739967013995'

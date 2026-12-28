@@ -225,8 +225,8 @@ workflow:
         - Bltn7R/67Kx4jvSdQdNn3USemjkvwTqnMJ6vjD70oR51WLm8sP1MkQFaL09YUKVM
         desc: ''
         multiple_retrieval_config:
-          reranking_enable: false
-          reranking_mode: weighted_score
+          reranking_enable: true
+          reranking_mode: reranking_model
           reranking_model:
             model: gte-rerank-v2
             provider: langgenius/tongyi/tongyi

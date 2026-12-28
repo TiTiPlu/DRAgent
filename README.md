@@ -34,8 +34,9 @@ including the 187 selected for blinded evaluation. [Supplementary Data 1](Supple
 lists the DR grade and the model that drafted each reference plan. Excluding
 the 147 references drafted by the backbone under evaluation leaves 441 cases.
 
-Use the image identifiers to retrieve fundus photographs from EyeQ/EyePACS,
-OIA-DDR, MMRDR, IDRiD or APTOS 2019 under their respective licenses.
+For the hybrid and large-scale datasets, use the image identifiers to retrieve
+fundus photographs from EyeQ/EyePACS, OIA-DDR, MMRDR, IDRiD or APTOS 2019
+under their respective licenses.
 The complete dataset will be released upon acceptance.
 
 ## Setup
@@ -128,6 +129,9 @@ findings, not adverse events.
 
 Distill generated plans and physician reference plans into the same decision
 fields before computing weighted BLEU-1 to BLEU-4, ROUGE-L, METEOR and BERTScore-F1.
+The example uses the hybrid cohort weights. For real-world cases, use only
+the five fields with weights in the Real column of Supplementary Table 3
+when setting `WEIGHTS` in [objective_metrics.py](evaluation/objective_metrics.py).
 See [input layouts](evaluation/loader.py) for file names and directory structure.
 
 ```bash

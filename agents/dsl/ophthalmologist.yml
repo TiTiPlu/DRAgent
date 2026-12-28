@@ -190,7 +190,7 @@ workflow:
             model: gte-rerank
             provider: langgenius/tongyi/tongyi
           score_threshold: 0.4
-          top_k: 6
+          top_k: 3
           weights:
             keyword_setting:
               keyword_weight: 0.3
